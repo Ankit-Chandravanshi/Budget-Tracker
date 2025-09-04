@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Budget Tracker</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+    <div class="background-aurora">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Panel 1: Chart & Budgets (Left) -->
+        <div class="panel chart-panel">
+            <h2>Spending by Category</h2>
+            <div class="chart-container">
+                <div class="chart-center-text" id="chart-center-text"></div>
+                <canvas id="category-chart"></canvas>
+            </div>
+            <div class="card-budgets">
+                <h2>Monthly Budgets</h2>
+                <div id="budget-list">
+                    <!-- Budgets will be rendered here by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Command Center (Center) -->
+        <div class="panel main-panel">
+            <nav class="tabs">
+                <button class="tab-link active" data-tab="personal">Personal</button>
+                <button class="tab-link" data-tab="groups">Groups</button>
+            </nav>
+
+            <!-- Personal Tab Content -->
+            <div id="personal-tab-content" class="tab-content active">
+                <header class="card-header">
+                    <h2>Current Balance</h2>
+                    <div id="balance-container"><span id="balance-total">₹0.00</span></div>
+                </header>
+                <section class="card-summary">
+                    <div class="summary-box"><h4>Monthly Income</h4><span id="summary-income">₹0.00</span></div>
+                    <div class="summary-box"><h4>Monthly Expense</h4><span id="summary-expense">₹0.00</span></div>
+                    <div class="summary-box"><h4>Net Savings</h4><span id="summary-savings">₹0.00</span></div>
+                </section>
+                <section class="card-body">
+                    <form id="add-form">
+                        <input type="text" id="description" placeholder="Enter description" required>
+                        <div class="form-row">
+                            <select id="category" required>
+                                <option value="" disabled selected>Category</option>
+                                <option value="Food">Food</option><option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option><option value="Bills">Bills</option>
+                                <option value="Salary">Salary</option><option value="Other">Other</option>
+                            </select>
+                            <input type="date" id="date" required>
+                        </div>
+                        <input type="number" id="amount" placeholder="Amount (e.g., 5000 or -750)" required>
+                        <button type="submit">Add Transaction</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Groups Tab Content -->
+            <div id="groups-tab-content" class="tab-content">
+                <div id="group-list-view">
+                    <header class="card-header"><h2>Group Expense Management</h2></header>
+                    <section class="card-body">
+                        <h3>Create New Group</h3>
+                        <form id="create-group-form">
+                            <input type="text" id="group-name" placeholder="New group name..." required>
+                            <input type="text" id="group-members" placeholder="Members (e.g., You, Friend1)" required>
+                            <button type="submit">Create Group</button>
+                        </form>
+                    </section>
+                    <section class="card-footer">
+                        <h3>My Groups</h3>
+                        <div id="group-list">
+                            <!-- Group list will be rendered here by JS -->
+                        </div>
+                    </section>
+                </div>
+                <div id="group-detail-view" style="display: none;">
+                    <header class="card-header group-detail-header">
+                        <button id="back-to-groups-btn">&larr; Back to Groups</button>
+                        <h2 id="detail-group-name"></h2>
+                    </header>
+                    <section class="card-body">
+                        <h3>Balances</h3>
+                        <div id="group-balances">
+                            <!-- Group balances will be rendered here by JS -->
+                        </div>
+                    </section>
+                    <section class="card-body">
+                        <h3>Add New Expense</h3>
+                        <form id="add-group-expense-form">
+                            <input type="hidden" id="current-group-id">
+                            <input type="text" id="group-expense-desc" placeholder="Expense description" required>
+                            <div class="form-row">
+                                <input type="number" id="group-expense-amount" placeholder="Amount" step="0.01" required>
+                                <select id="group-expense-paid-by" required></select>
+                            </div>
+                            <button type="submit">Add Group Expense</button>
+                        </form>
+                    </section>
+                    <section class="card-footer">
+                        <h3>Expense History</h3>
+                        <ul id="group-expense-list">
+                            <!-- Group expenses will be rendered here by JS -->
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: History (Right) -->
+        <div class="panel history-panel">
+            <section class="card-footer">
+                <h2>History</h2>
+                <form id="filter-form">
+                    <input type="text" id="search-term" placeholder="Search by keyword...">
+                    <select id="filter-category">
+                        <option value="">All Categories</option>
+                        <option value="Food">Food</option><option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option><option value="Bills">Bills</option>
+                        <option value="Salary">Salary</option><option value="Other">Other</option>
+                    </select>
+                </form>
+                <ul id="list">
+                    <!-- Personal transaction history will be rendered here by JS -->
+                </ul>
+            </section>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

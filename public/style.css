@@ -1,0 +1,430 @@
+/* =================================================================
+   FINAL, JAW-DROPPING CSS FOR FUTURISTIC BUDGET TRACKER
+   ================================================================= */
+
+/* -- 1. VARIABLES & GLOBAL STYLES -- */
+:root {
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #a3a3a3;
+    --accent-color: #8b5cf6;
+    --accent-color-hover: #7c3aed;
+    --income-color: #22c55e;
+    --expense-color: #ef4444;
+    --glass-bg: rgba(30, 30, 50, 0.4);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+    --card-section-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #111827;
+    overflow: hidden;
+}
+h2 { font-size: 1.1em; color: var(--primary-text-color); font-weight: 500; margin-bottom: 15px; }
+h3 { font-size: 1em; color: var(--secondary-text-color); font-weight: 500; margin-bottom: 10px; }
+h4 { font-size: 0.9em; color: var(--secondary-text-color); font-weight: 400; margin-bottom: 8px; }
+
+/* -- 2. FLOATING COCKPIT LAYOUT -- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    height: 90vh;
+    max-height: 800px;
+}
+.panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.history-panel, .chart-panel {
+    padding: 25px 30px;
+}
+.main-panel {
+    padding: 0;
+}
+
+/* -- 3. CHART & BUDGETS PANEL (LEFT) -- */
+.chart-container {
+    position: relative;
+    max-width: 250px;
+    margin: 20px auto;
+}
+.chart-center-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center; pointer-events: none;
+}
+.chart-center-text .total-amount { font-size: 2em; font-weight: 700; color: var(--primary-text-color); }
+.chart-center-text .total-label { font-size: 0.8em; color: var(--secondary-text-color); }
+.card-budgets { margin-top: auto; }
+.budget-item { margin-bottom: 15px; }
+.budget-item:last-child { margin-bottom: 0; }
+.budget-info { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9em; }
+.progress-bar { width: 100%; height: 8px; background-color: rgba(0, 0, 0, 0.2); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background-color: var(--accent-color); border-radius: 4px; width: 0%; transition: width 0.5s ease-out; }
+.progress-fill.over-budget { background-color: var(--expense-color); }
+
+/* -- 4. MAIN COMMAND PANEL (CENTER) -- */
+.card-header, .card-body, .card-footer { 
+    padding: 25px 30px; 
+}
+.main-panel .card-footer { 
+    border-top: var(--card-section-border); 
+}
+.tabs { 
+    display: flex; 
+    background: rgba(0,0,0,0.2); 
+    border-bottom: var(--card-section-border); 
+}
+.tab-link { 
+    flex: 1; 
+    padding: 15px; 
+    background: transparent; 
+    border: none; 
+    color: var(--secondary-text-color); 
+    font-size: 1em; 
+    font-weight: 500; 
+    cursor: pointer; 
+    transition: all 0.2s ease-in-out; 
+}
+.tab-link:hover { 
+    color: var(--primary-text-color); 
+}
+.tab-link.active { 
+    color: var(--primary-text-color); 
+    border-bottom: 3px solid var(--accent-color); 
+}
+.tab-content { 
+    display: none; 
+}
+.tab-content.active { 
+    display: block; 
+    animation: fadeIn 0.5s ease; 
+}
+#balance-total { 
+    font-size: 2.5em; 
+    font-weight: 700; 
+}
+.card-summary { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20px; 
+    border-bottom: var(--card-section-border); 
+}
+.summary-box { 
+    text-align: center; 
+    flex: 1; 
+}
+.summary-box span { 
+    font-size: 1.2em; 
+    font-weight: 600; 
+}
+#summary-income { 
+    color: var(--income-color); 
+}
+#summary-expense { 
+    color: var(--expense-color); 
+}
+#summary-savings.positive { 
+    color: var(--income-color); 
+}
+#summary-savings.negative { 
+    color: var(--expense-color); 
+}
+.group-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.group-detail-header button {
+    background: transparent;
+    border: 1px solid var(--secondary-text-color);
+    color: var(--secondary-text-color);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.group-detail-header button:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* -- 5. FORMS -- */
+form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+.form-row { 
+    display: flex; 
+    gap: 15px; 
+}
+.form-row > * { 
+    flex: 1; 
+}
+select, input { 
+    background: rgba(0,0,0,0.2); 
+    border: 1px solid transparent; 
+    border-radius: 12px; 
+    padding: 15px; 
+    color: var(--primary-text-color); 
+    font-size: 1em; 
+    font-family: 'Inter', sans-serif; 
+    transition: all 0.2s ease-in-out; 
+}
+input::placeholder { 
+    color: var(--secondary-text-color); 
+}
+input:focus, select:focus { 
+    outline: none; 
+    border-color: var(--accent-color); 
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); 
+}
+select { 
+    cursor: pointer; 
+    -webkit-appearance: none; 
+    -moz-appearance: none; 
+    appearance: none; 
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23a3a3a3%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); 
+    background-repeat: no-repeat; 
+    background-position: right 15px top 50%; 
+    background-size: .65em auto; 
+}
+select:invalid { 
+    color: var(--secondary-text-color); 
+}
+form button { 
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-color-hover));
+    color: white; 
+    border: none; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-size: 1.1em; 
+    font-weight: 500; 
+    padding: 15px; 
+    transition: all 0.2s ease-in-out; 
+}
+form button:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+/* -- 6. HISTORY & FILTERS PANEL (RIGHT) -- */
+.history-panel .card-footer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+#filter-form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    margin-bottom: 20px; 
+}
+ul#list, ul#group-expense-list {
+    list-style-type: none;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+li {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 12px 5px;
+    border-bottom: var(--card-section-border);
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease;
+}
+li:hover { 
+    background-color: rgba(139, 92, 246, 0.1);
+    transform: translateX(5px);
+}
+li:last-child { 
+    border-bottom: none; 
+}
+.transaction-details { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 2px; 
+}
+.transaction-text { 
+    font-weight: 500; 
+}
+.transaction-meta { 
+    font-size: 0.8em; 
+    color: var(--secondary-text-color); 
+}
+.transaction-right { 
+    display: flex; 
+    align-items: center; 
+}
+.transaction-amount { 
+    font-weight: 500; 
+    font-size: 1.1em; 
+}
+.income .transaction-amount { 
+    color: var(--income-color); 
+}
+.expense .transaction-amount { 
+    color: var(--expense-color); 
+}
+.transaction-actions { 
+    display: flex; 
+    opacity: 0; 
+    transition: opacity 0.2s ease-in-out; 
+    margin-left: 15px; 
+}
+li:hover .transaction-actions { 
+    opacity: 1; 
+}
+.edit-btn, .delete-btn { 
+    background: transparent; 
+    border: none; 
+    cursor: pointer; 
+    color: var(--secondary-text-color); 
+    padding: 5px; 
+}
+.edit-btn:hover { 
+    color: var(--accent-color); 
+}
+.delete-btn:hover { 
+    color: var(--expense-color); 
+}
+
+/* -- 7. EDITING MODE & GROUP BALANCES -- */
+li.editing { 
+    flex-direction: column; 
+    align-items: stretch; 
+    gap: 10px; 
+    padding: 15px; 
+    background: rgba(0,0,0,0.1); 
+    border-radius: 12px; 
+    transform: translateX(0); /* Disable hover transform while editing */
+}
+li.editing:hover {
+    background-color: rgba(0,0,0,0.1); /* Disable hover background while editing */
+}
+li.editing .transaction-details, li.editing .transaction-right { 
+    display: none; 
+}
+li.editing .edit-description { 
+    width: 100%; 
+}
+li.editing .edit-details { 
+    display: flex; 
+    gap: 10px; 
+}
+li.editing .edit-details > * { 
+    flex-grow: 1; 
+    width: 33%; 
+}
+li.editing .edit-actions { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 10px; 
+}
+li.editing .save-btn, li.editing .cancel-btn { 
+    font-size: 0.9em; 
+    padding: 8px 12px; 
+    border: none; 
+    color: white; 
+    border-radius: 8px; 
+    cursor: pointer; 
+}
+.save-btn { 
+    background-color: var(--income-color); 
+}
+.cancel-btn { 
+    background-color: var(--secondary-text-color); 
+}
+.balance-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.9em;
+    border-bottom: 1px solid var(--card-section-border);
+}
+.balance-item:last-child {
+    border-bottom: none;
+}
+.balance-item .owed {
+    color: var(--income-color);
+    font-weight: 500;
+}
+.balance-item .owes {
+    color: var(--expense-color);
+    font-weight: 500;
+}
+.group-list-item {
+    padding: 15px;
+    border-bottom: var(--card-section-border);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.group-list-item:hover {
+    background-color: rgba(139, 92, 246, 0.1);
+    transform: translateX(5px);
+}
+.group-list-item:last-child {
+    border-bottom: none;
+}
+
+/* -- 8. RESPONSIVENESS -- */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: 1fr 1fr;
+        height: auto;
+        max-height: none;
+    }
+    .chart-panel {
+        grid-column: 1 / -1; /* Chart panel takes full width */
+    }
+}
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        padding: 10px;
+    }
+    .dashboard-container {
+        grid-template-columns: 1fr; /* Stack all panels */
+        gap: 10px;
+        height: auto;
+    }
+    ul#list, ul#group-expense-list {
+        height: auto;
+        max-height: 250px;
+    }
+}
+
+/* -- 9. ANIMATIONS & BACKGROUND -- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+.flash-green { animation: balance-flash-green 0.7s ease-out; }
+.flash-red { animation: balance-flash-red 0.7s ease-out; }
+@keyframes balance-flash-green { 0%{transform: scale(1);} 50%{transform: scale(1.1); color: var(--income-color);} 100%{transform: scale(1);} }
+@keyframes balance-flash-red { 0%{transform: scale(1);} 50%{transform: scale(1.1); color: var(--expense-color);} 100%{transform: scale(1);} }
+.background-aurora { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; filter: blur(100px); }
+.blob { position: absolute; border-radius: 50%; opacity: 0.7; }
+.blob:nth-child(1) { width: 400px; height: 400px; background-color: var(--accent-color); top: -150px; left: -150px; animation: moveBlob1 20s infinite alternate; }
+.blob:nth-child(2) { width: 500px; height: 500px; background-color: #4f46e5; bottom: -200px; right: -200px; animation: moveBlob2 25s infinite alternate; animation-delay: -5s; }
+.blob:nth-child(3) { width: 300px; height: 300px; background-color: #0891b2; bottom: 50px; left: 100px; animation: moveBlob3 18s infinite alternate; }
+@keyframes moveBlob1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(200px, 100px) scale(1.2); } }
+@keyframes moveBlob2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-150px, -100px) scale(0.8); } }
+@keyframes moveBlob3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(100px, -150px) scale(1.1); } }
